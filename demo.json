@@ -1,0 +1,73 @@
+{
+  "brand": "People Desk",
+  "icon": "◎",
+  "industry": "PEOPLE OPERATIONS",
+  "title": "AI Employee Onboarding Agent",
+  "accent": "#7251b5",
+  "tint": "#f3edff",
+  "description": "Generate role-specific administrative onboarding plans and assign fictional team responsibilities after HR review.",
+  "form_title": "Fictional employee request",
+  "form_subtitle": "Use a DEMO alias, not a real employee name or document.",
+  "steps": [
+    [
+      "Apply role template",
+      "Prepare standard tasks"
+    ],
+    [
+      "Classify support request",
+      "Add relevant checklist items"
+    ],
+    [
+      "Approve plan",
+      "Record local task assignments"
+    ]
+  ],
+  "fields": [
+    {
+      "name": "alias",
+      "label": "Fictional employee alias",
+      "type": "text"
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "text",
+      "options": [
+        "Engineering",
+        "Sales",
+        "Operations"
+      ]
+    },
+    {
+      "name": "mode",
+      "label": "Work mode",
+      "type": "text",
+      "options": [
+        "Remote",
+        "Office",
+        "Hybrid"
+      ]
+    },
+    {
+      "name": "packet",
+      "label": "HR document checklist",
+      "type": "text",
+      "options": [
+        "Reviewed by HR",
+        "Awaiting HR review"
+      ]
+    },
+    {
+      "name": "notes",
+      "label": "Additional administrative request",
+      "type": "textarea"
+    }
+  ],
+  "sample": {
+    "alias": "DEMO-EMP-041",
+    "role": "Engineering",
+    "mode": "Hybrid",
+    "packet": "Reviewed by HR",
+    "notes": "Please coordinate laptop equipment setup and workstation hardware."
+  }
+}
