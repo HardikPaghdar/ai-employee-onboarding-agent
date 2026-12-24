@@ -6,6 +6,8 @@ Generate role-specific administrative onboarding plans and assign fictional team
 
 
 
+![Actual Chromium screenshot — workflow result](docs/images/browser-workflow.png)
+
 ## Business use case
 
 A fictional company needs consistent administrative checklists when a new employee joins. The demo coordinates People Operations, IT and managers after an HR review.
@@ -26,6 +28,10 @@ This repository is an independent, runnable **portfolio demonstration**, not a p
 4. Export the result and inspect the persisted activity history.
 
 
+
+![Actual Chromium screenshot — confirmed action](docs/images/browser-confirmed.png)
+
+[Mobile screenshot](docs/images/browser-mobile.png) · [API execution report](docs/images/workflow.png) · [Confirmed execution report](docs/images/confirmed.png)
 
 ## How it works
 
@@ -90,7 +96,7 @@ Import the [Postman collection](docs/postman_collection.json) to exercise the co
 python -m unittest discover -s tests -v
 ```
 
-The automated suite covers the positive workflow, allowed state transitions, duplicate-action protection, invalid and negative inputs, and domain-specific behavior. Browser smoke tests run in Chromium and upload real screenshots as a CI artifact.
+The automated suite covers the positive workflow, allowed state transitions, duplicate-action protection, invalid and negative inputs, and domain-specific behavior. The embedded screenshots were captured in the running application by Chromium in GitHub Actions. Both backend and browser tests passed in the [verified CI run](https://github.com/HardikPaghdar/ai-employee-onboarding-agent/actions/runs/51513951765). The two linked reports were rendered from actual local API responses.
 
 ### Capture screenshots locally
 

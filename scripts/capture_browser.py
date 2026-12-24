@@ -33,8 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator(".result-content").wait_for()
             assert page.locator("#error").inner_text() == ""
             page.locator(".record").first.wait_for()
-            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            page.wait_for_function("window.scrollY === 0")
+            page.wait_for_function("() => { window.scrollTo({top:0,behavior:'instant'}); return window.scrollY < 1; }")
             page.screenshot(path=str(out/"workflow.png"), full_page=True, animations="disabled")
             action = page.locator("button.action").first
             before = page.locator(".result-status").inner_text()
@@ -42,8 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.wait_for_function("(old)=>document.querySelector('.result-status')?.textContent !== old", arg=before)
             assert page.locator("#error").inner_text() == ""
             page.wait_for_function("document.querySelector('.record span')?.textContent === document.querySelector('.result-status')?.textContent")
-            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            page.wait_for_function("window.scrollY === 0")
+            page.wait_for_function("() => { window.scrollTo({top:0,behavior:'instant'}); return window.scrollY < 1; }")
             page.screenshot(path=str(out/"confirmed.png"), full_page=True, animations="disabled")
             with page.expect_download() as download:
                 page.locator("a.download").click()
@@ -56,8 +54,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.locator(".result-status").inner_text() != before
             page.set_viewport_size({"width":390,"height":844})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            page.wait_for_function("window.scrollY === 0")
+            # Mobile uses a static header; full-page capture does not require a
+            # particular scroll offset after viewport reflow.
             page.screenshot(path=str(out/"mobile.png"),full_page=True,animations="disabled")
             assert not errors, errors
             browser.close()
