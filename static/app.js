@@ -19,7 +19,8 @@ function render(r) {
     const chart=make("section",undefined,"chart-card");
     chart.append(make("h4",r.chart.title),make("p",r.chart.unit+" · latest 14 historical days and up to 14 forecast days","chart-caption"));
     const legend=make("div",undefined,"legend");legend.append(make("span","History","legend-history"),make("span","Forecast","legend-forecast"));chart.append(legend);
-    const values=[...r.chart.history,...r.chart.forecast], max=Math.max(1,...values);
+    const values=[...r.chart.history,...r.chart.forecast], max=Math.ceil(Math.max(1,...values));
+    chart.append(make("p","Scale: 0–"+Math.ceil(max)+" "+r.chart.unit,"chart-caption"));
     const bars=make("div",undefined,"chart-bars");bars.setAttribute("aria-label","History and predicted daily sales");
     values.forEach((v,i)=>{const bar=make("div",undefined,"bar-column");const fill=make("div",undefined,i<r.chart.history.length?"bar-history":"bar-forecast");fill.style.height=(v/max*100)+"%";bar.title=(i<r.chart.history.length?"History":"Forecast")+" "+v+" units";bar.append(fill);bars.append(bar)});chart.append(bars);
     const detail=make("details");detail.append(make("summary","View numeric chart values"),make("p","History: "+r.chart.history.join(", ")),make("p","Forecast: "+r.chart.forecast.join(", ")));chart.append(detail);body.append(chart);
